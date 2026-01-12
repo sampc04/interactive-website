@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Croissant Land – Room 4</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        body {
+            background: url("room4_background.jpg") center/cover fixed no-repeat;
+        }
+
+        .final-wrapper {
+            position: relative;
+        }
+
+        /* Invisible clickable hot zone */
+        .hotzone-label {
+            position: absolute;
+            top: 40%;
+            left: 60%;
+            width: 120px;
+            height: 80px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: box-shadow 0.4s ease,
+                        background 0.4s ease;
+        }
+
+        .hotzone-label:hover {
+            box-shadow: 0 0 16px rgba(255, 235, 170, 0.9);
+            background: rgba(255, 230, 150, 0.25);
+        }
+
+        /* When clicked, open door + show escape link */
+        #final-lock:checked ~ .room-layout .door {
+            transform: rotateY(-110deg);
+        }
+
+        #final-lock:checked ~ .room-layout .next-room {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Croissant Land Escape Rooms</h1>
+    <p>Room 4 &mdash; The Secret Oven Switch</p>
+</header>
+
+<main>
+    <section class="content-box final-wrapper">
+        <!-- State checkbox for hot zone -->
+        <input type="checkbox" id="final-lock" class="state-toggle">
+
+        <div class="room-layout">
+            <div style="position: relative;">
+                <h2>Find the Hot Spot</h2>
+                <p>
+                    The final door is controlled by a hidden switch somewhere near the bakery oven.
+                    Move your mouse around until the cursor changes, then click to flip the switch.
+                </p>
+
+                <!-- Invisible hot zone on top of the oven area -->
+                <label for="final-lock"
+                       class="hotzone-label"
+                       title="Click to unlock the final oven">
+                </label>
+
+                <details>
+                    <summary>Need a hint?</summary>
+                    <ul>
+                        <li>The switch is near the oven shelves, not near the floor.</li>
+                        <li>Watch for your mouse pointer turning into a hand.</li>
+                        <li>Look around the right-hand side of the image.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div style="text-align:center;">
+                <div class="door-frame">
+                    <div class="door"></div>
+                </div>
+                <div class="popup-message">
+                    <a href="escape.html" class="next-room">
+                        Escape Croissant Land
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Croissant Land Web’scape Rooms &mdash; Room 4
+</footer>
+</body>
+</html>

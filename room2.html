@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Croissant Land – Room 2</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        body {
+            background: url("room2_background.jpg") center/cover fixed no-repeat;
+        }
+
+        .tray {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .pastry-label {
+            background: rgba(60, 32, 18, 0.9);
+            padding: 10px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            min-width: 110px;
+            text-align: center;
+            transition: background 0.2s ease,
+                        box-shadow 0.2s ease,
+                        transform 0.1s ease;
+        }
+
+        .pastry-label:hover {
+            background: rgba(90, 48, 24, 0.95);
+            box-shadow: 0 0 10px rgba(255, 220, 150, 0.8);
+            transform: translateY(-1px);
+        }
+
+        /* Hide real checkboxes */
+        .book-checkbox {
+            display: none;
+        }
+
+        /* IMPORTANT: use .room-layout, not .door-area */
+        #secret-lock:checked ~ .room-layout .door {
+            transform: rotateY(-110deg);
+        }
+
+        #secret-lock:checked ~ .room-layout .next-room {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Croissant Land Escape Rooms</h1>
+    <p>Room 2 &mdash; The Perfect Pastry Combo</p>
+</header>
+
+<main>
+    <section class="content-box">
+        <!-- Hidden checkbox controlled by room2.js -->
+        <input type="checkbox" id="secret-lock" class="state-toggle">
+
+        <div class="room-layout">
+            <div>
+                <h2>Choose the Best Match</h2>
+                <p>
+                    The baker will only open this oven if you choose the two perfect treats
+                    that go best with a warm croissant. Click on the pastries to select them.
+                </p>
+
+                <div class="tray">
+                    <label for="book1" class="pastry-label glow-hover">Plain Donut</label>
+                    <input type="checkbox" id="book1" class="book-checkbox">
+
+                    <label for="book2" class="pastry-label glow-hover">Coffee</label>
+                    <input type="checkbox" id="book2" class="book-checkbox">
+
+                    <label for="book3" class="pastry-label glow-hover">Orange Juice</label>
+                    <input type="checkbox" id="book3" class="book-checkbox">
+
+                    <!-- Correct ones per room2.js: book4 + book5 -->
+                    <label for="book4" class="pastry-label glow-hover">Strawberry Jam</label>
+                    <input type="checkbox" id="book4" class="book-checkbox">
+
+                    <label for="book5" class="pastry-label glow-hover">Spicy Pickles</label>
+                    <input type="checkbox" id="book5" class="book-checkbox">
+                </div>
+
+                <details>
+                    <summary>Need a hint?</summary>
+                    <ul>
+                        <li>Think about a classic French breakfast combo.</li>
+                        <li>One choice is a sweet spread.</li>
+                        <li>The other is… maybe not the obvious one.</li>
+                        <li>Exactly two boxes must be checked and all others empty.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="door-area" style="text-align:center;">
+                <div class="door-frame">
+                    <div class="door"></div>
+                </div>
+                <div class="popup-message">
+                    <a href="room3.html" class="next-room">
+                        Follow the Flying Croissants
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Croissant Land Web’scape Rooms &mdash; Room 2
+</footer>
+
+<!-- Your professor's script -->
+<script src="room2.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Croissant Land – Room 1</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        body {
+            background: url("room1_background.jpg") center/cover fixed no-repeat;
+        }
+
+        .walls {
+            border-radius: 20px;
+            padding: 18px;
+            background: rgba(60, 35, 20, 0.9);
+        }
+
+        .hidden-key {
+            position: relative;
+            width: 120px;
+            height: 24px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #f5c77b, #d89a3b);
+            opacity: 0;
+            cursor: pointer;
+            transition: opacity 0.4s ease,
+                        box-shadow 0.4s ease,
+                        transform 0.2s ease;
+        }
+
+        /* Circle head of key */
+        .hidden-key::after {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff2c4, #d49d45);
+            top: 50%;
+            left: -12px;
+            transform: translateY(-50%);
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Hover zone that reveals the key */
+        .key-hover-zone {
+            display: inline-block;
+            width: 130px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .key-hover-zone:hover .hidden-key {
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(255, 230, 150, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .door-and-puzzle {
+            margin-top: 16px;
+        }
+
+        /* Trigger door + popup when key found */
+        #key-found:checked ~ .door-and-puzzle .door {
+            transform: rotateY(-110deg);
+        }
+
+        #key-found:checked ~ .door-and-puzzle .next-room {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Croissant Land Escape Rooms</h1>
+    <p>Room 1 &mdash; The Hidden Butter Key</p>
+</header>
+
+<main>
+    <section class="content-box walls">
+        <!-- State checkbox for puzzle -->
+        <input type="checkbox" id="key-found" class="state-toggle">
+
+        <div class="room-layout door-and-puzzle">
+            <div>
+                <h2>Find the Butter Key</h2>
+                <p>
+                    The first croissant door is locked. Somewhere on this wall, a golden butter key is hidden.
+                    Move your mouse around until you see it, then click it to unlock the door.
+                </p>
+
+                <p style="margin-top: 10px;">
+                    Try hovering around this wall panel:
+                </p>
+
+                <label class="key-hover-zone" for="key-found" title="Click the butter key to use it">
+                    <span class="hidden-key"></span>
+                </label>
+
+                <details>
+                    <summary>Need a hint?</summary>
+                    <ul>
+                        <li>Search near the door area, not at the very bottom.</li>
+                        <li>The key glows with a warm buttery color when revealed.</li>
+                        <li>Once you see it, click it to turn the lock.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div style="text-align:center;">
+                <div class="door-frame">
+                    <div class="door"></div>
+                </div>
+                <div class="popup-message">
+                    <a href="room2.html" class="next-room">
+                        Step into Room 2
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Croissant Land Web’scape Rooms &mdash; Room 1
+</footer>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Croissant Land – Room 3</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+        body {
+            background: url("room3_background.jpg") center/cover fixed no-repeat;
+        }
+
+        .sky {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .flying-croissant {
+            position: absolute;
+            width: 120px;
+            height: 60px;
+            border-radius: 50px;
+            background: linear-gradient(180deg, #f5c77b, #d89a3b);
+            box-shadow: 0 0 14px rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: floatSide 6s infinite linear;
+        }
+
+        .flying-croissant span {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            font-size: 0.85rem;
+            color: #2a1706;
+            font-weight: bold;
+        }
+
+        .flying-croissant:hover {
+            box-shadow: 0 0 18px rgba(255, 240, 190, 0.9);
+        }
+
+        .flying-croissant:hover span {
+            opacity: 1;
+        }
+
+        .fc1 { top: 30px;  left: -130px; animation-delay: 0s; }
+        .fc2 { top: 110px; left: -150px; animation-delay: 1s; }
+        .fc3 { top: 180px; left: -180px; animation-delay: 2s; }
+
+        @keyframes floatSide {
+            0%   { transform: translateX(0) rotate(0deg); }
+            50%  { transform: translateX(120%) rotate(6deg); }
+            100% { transform: translateX(240%) rotate(-6deg); }
+        }
+
+        /* Hidden target fragment */
+        #unlock {
+            display: block;
+            height: 0;
+            overflow: hidden;
+        }
+
+        /* When #unlock is targeted, open door + show next link */
+        #unlock:target ~ .room-layout .door {
+            transform: rotateY(-110deg);
+        }
+
+        #unlock:target ~ .room-layout .next-room {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Croissant Land Escape Rooms</h1>
+    <p>Room 3 &mdash; Flying Croissants</p>
+</header>
+
+<main>
+    <section class="content-box">
+        <!-- Fragment target -->
+        <div id="unlock"></div>
+
+        <div class="room-layout">
+            <div>
+                <h2>Catch the Perfect Croissant</h2>
+                <p>
+                    Croissants are flying through the bakery sky. Only one of them is baked just right.
+                    Hover over them to read their messages and click the perfect one to unlock the door.
+                </p>
+
+                <div class="sky">
+                    <div class="flying-croissant fc1 glow-hover">
+                        <span>Too soggy!</span>
+                    </div>
+                    <div class="flying-croissant fc2 glow-hover">
+                        <span>Too burnt!</span>
+                    </div>
+                    <!-- Correct one links to fragment -->
+                    <a href="#unlock" class="flying-croissant fc3 glow-hover">
+                        <span>Perfectly flaky!</span>
+                    </a>
+                </div>
+
+                <details>
+                    <summary>Need a hint?</summary>
+                    <ul>
+                        <li>Each croissant will tell you what is wrong with it.</li>
+                        <li>Only one has the description that sounds delicious.</li>
+                        <li>If the URL ends with <code>#unlock</code>, you picked correctly.</li>
+                    </ul>
+                </details>
+            </div>
+
+            <div style="text-align:center;">
+                <div class="door-frame">
+                    <div class="door"></div>
+                </div>
+                <div class="popup-message">
+                    <a href="room4.html" class="next-room">
+                        Enter the Final Oven Room
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Croissant Land Web’scape Rooms &mdash; Room 3
+</footer>
+</body>
+</html>
